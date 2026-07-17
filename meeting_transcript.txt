@@ -1,0 +1,40 @@
+Client Call — Northwind Logistics x Maya Consulting
+Attendees: Maya (consultant), Devin (VP of Operations, Northwind)
+
+Maya: Thanks for making time, Devin. Last week you mentioned invoices are eating up your ops team's hours, so I want to make sure today we leave with a concrete plan.
+
+Devin: Yeah, it's rough. We get somewhere around 400 supplier invoices a month, all PDFs, and two people basically retype them into our system. It's slow and they make mistakes.
+
+Maya: Got it. So here's what I'd propose: a six-week pilot focused just on invoice automation — nothing else, we keep the scope tight. We use n8n plus Claude to pull the line items out of the PDFs and drop them straight into your sheet. If that works, we expand later.
+
+Devin: I like that. Keeping it to six weeks and just invoices makes it easy to sell internally. Let's do the six-week pilot.
+
+Maya: Great. On pricing, I'd suggest a fixed monthly retainer rather than hourly, so you're not watching the clock. I'll send you a revised proposal with the updated pricing — I can get that to you by this Friday.
+
+Devin: Friday works. And I'll need to confirm the pilot budget with our CFO before we sign anything. I'll get you that confirmation by the 20th.
+
+Maya: Perfect. To build the extractor I'll need real examples. Could you send me a batch of recent invoices — say twenty or thirty Q1 PDFs?
+
+Devin: Sure. I'll pull a Q1 sample export and share it with you by next Wednesday.
+
+Maya: That's plenty. Once I have those, I'll build the pilot workflow in your n8n sandbox. I'm targeting having a working version by the end of the month.
+
+Devin: Sounds aggressive but good. What do you need from us on access?
+
+Maya: I'll need someone who can grant the sandbox and data access. Who owns that?
+
+Devin: That's Priya, our finance lead. I'll loop Priya in this week so she can get you set up.
+
+Maya: Appreciate it. One more thing — at some point it'd help to have a short one-page guide for the ops team on how to review the extracted data. It's not urgent, so whenever you get a chance on my side is fine, no fixed date. I'll draft that one-pager.
+
+Devin: No rush on that, agreed. Should we set a standing check-in?
+
+Maya: Yes — let's do a weekly Friday check-in at 10am so nothing drifts.
+
+Devin: Works for me. And let's agree on what success looks like — I'd say if we can auto-extract at least ninety percent of the invoice fields correctly, that's a win.
+
+Maya: Agreed, ninety percent field accuracy is the pilot's success metric. I'll bake that into the proposal too.
+
+Devin: Great. I think we're aligned. Thanks Maya.
+
+Maya: Thanks Devin — I'll get the proposal over by Friday and we'll go from there.
