@@ -7,7 +7,10 @@
       "name": "Run Demo",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [-640, 300]
+      "position": [
+        -640,
+        300
+      ]
     },
     {
       "parameters": {
@@ -19,7 +22,10 @@
       "name": "Read Transcript File",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
-      "position": [-440, 300]
+      "position": [
+        -440,
+        300
+      ]
     },
     {
       "parameters": {
@@ -31,7 +37,10 @@
       "name": "Extract Text",
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1,
-      "position": [-240, 300]
+      "position": [
+        -240,
+        300
+      ]
     },
     {
       "parameters": {
@@ -41,7 +50,10 @@
       "name": "Prepare Claude Request",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-40, 300]
+      "position": [
+        -40,
+        300
+      ]
     },
     {
       "parameters": {
@@ -52,7 +64,10 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "anthropic-version", "value": "2023-06-01" }
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
           ]
         },
         "sendBody": true,
@@ -64,28 +79,42 @@
       "name": "Claude Extract Action Items",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [180, 300]
+      "position": [
+        180,
+        300
+      ]
     },
     {
       "parameters": {
-        "jsCode": "// Validate the model's reply. Anything malformed goes out with valid:false\n// so the IF node can route it to the visible error branch.\nconst raw = ($json.content?.[0]?.text ?? '').toString().trim();\nlet cleaned = raw.replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, '');\nconst start = cleaned.indexOf('{');\nconst end = cleaned.lastIndexOf('}');\n\nlet data = null;\nlet error = '';\nif (start === -1 || end === -1) {\n  error = 'No JSON object found in the model output.';\n} else {\n  try {\n    data = JSON.parse(cleaned.slice(start, end + 1));\n  } catch (e) {\n    error = 'JSON parse failed: ' + e.message;\n  }\n}\nif (data && (!Array.isArray(data.agreements) || !Array.isArray(data.action_items))) {\n  error = 'JSON is missing agreements[] or action_items[].';\n  data = null;\n}\n\nif (!data) {\n  return [{ json: { valid: false, error, raw } }];\n}\nreturn [{ json: { valid: true, agreements: data.agreements, action_items: data.action_items } }];"
+        "jsCode": "// Validate the model's reply. Anything malformed goes out with valid:false\n// so the IF node can route it to the visible error branch.\nconst j = $input.first().json;\nlet raw = '';\nif (typeof j === 'string') raw = j;\nelse if (typeof j.text === 'string') raw = j.text;\nelse if (Array.isArray(j.content)) raw = j.content.map(c => c.text || '').join('');\nelse if (j.body && Array.isArray(j.body.content)) raw = j.body.content.map(c => c.text || '').join('');\nraw = (raw || '').toString().trim();\nlet cleaned = raw.replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, '');\nconst start = cleaned.indexOf('{');\nconst end = cleaned.lastIndexOf('}');\n\nlet data = null;\nlet error = '';\nif (start === -1 || end === -1) {\n  error = 'No JSON object found in the model output.';\n} else {\n  try {\n    data = JSON.parse(cleaned.slice(start, end + 1));\n  } catch (e) {\n    error = 'JSON parse failed: ' + e.message;\n  }\n}\nif (data && (!Array.isArray(data.agreements) || !Array.isArray(data.action_items))) {\n  error = 'JSON is missing agreements[] or action_items[].';\n  data = null;\n}\n\nif (!data) {\n  return [{ json: { valid: false, error, raw } }];\n}\nreturn [{ json: { valid: true, agreements: data.agreements, action_items: data.action_items } }];"
       },
       "id": "b1a1e100-0006-4a00-8000-000000000006",
       "name": "Validate Meeting JSON",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [400, 300]
+      "position": [
+        400,
+        300
+      ]
     },
     {
       "parameters": {
         "conditions": {
-          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" },
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
           "conditions": [
             {
               "id": "cond-valid-1",
               "leftValue": "={{ $json.valid }}",
               "rightValue": true,
-              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
             }
           ],
           "combinator": "and"
@@ -96,7 +125,10 @@
       "name": "Valid JSON?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [620, 300]
+      "position": [
+        620,
+        300
+      ]
     },
     {
       "parameters": {
@@ -106,7 +138,10 @@
       "name": "Split Action Items",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [840, 200]
+      "position": [
+        840,
+        200
+      ]
     },
     {
       "parameters": {
@@ -135,7 +170,10 @@
       "name": "Append to Action Items Sheet",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [1060, 200]
+      "position": [
+        1060,
+        200
+      ]
     },
     {
       "parameters": {
@@ -145,7 +183,10 @@
       "name": "Build Summary",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1280, 200]
+      "position": [
+        1280,
+        200
+      ]
     },
     {
       "parameters": {
@@ -155,7 +196,10 @@
       "name": "Malformed — Stop & Show",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [840, 440]
+      "position": [
+        840,
+        440
+      ]
     },
     {
       "parameters": {
@@ -167,41 +211,122 @@
       "name": "Setup Notes",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [-640, -120]
+      "position": [
+        -640,
+        -120
+      ]
     }
   ],
   "connections": {
     "Run Demo": {
-      "main": [[{ "node": "Read Transcript File", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Read Transcript File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Read Transcript File": {
-      "main": [[{ "node": "Extract Text", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Extract Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Extract Text": {
-      "main": [[{ "node": "Prepare Claude Request", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Prepare Claude Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Prepare Claude Request": {
-      "main": [[{ "node": "Claude Extract Action Items", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Claude Extract Action Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Claude Extract Action Items": {
-      "main": [[{ "node": "Validate Meeting JSON", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Validate Meeting JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Validate Meeting JSON": {
-      "main": [[{ "node": "Valid JSON?", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Valid JSON?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Valid JSON?": {
       "main": [
-        [{ "node": "Split Action Items", "type": "main", "index": 0 }],
-        [{ "node": "Malformed — Stop & Show", "type": "main", "index": 0 }]
+        [
+          {
+            "node": "Split Action Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Malformed — Stop & Show",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "Split Action Items": {
-      "main": [[{ "node": "Append to Action Items Sheet", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Append to Action Items Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Append to Action Items Sheet": {
-      "main": [[{ "node": "Build Summary", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Build Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "settings": { "executionOrder": "v1" },
+  "settings": {
+    "executionOrder": "v1"
+  },
   "pinData": {}
 }
