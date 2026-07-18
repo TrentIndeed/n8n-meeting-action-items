@@ -132,7 +132,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// One n8n item per action item, keyed to match the Google Sheet headers.\nconst v = $input.first().json;\nconst agreements = Array.isArray(v.agreements) ? v.agreements : [];\nconst context = agreements.join(' | ');\nconst items = Array.isArray(v.action_items) ? v.action_items : [];\n\nreturn items.map((it) => ({\n  json: {\n    'task': String(it.task ?? '').trim(),\n    'owner': String(it.owner ?? '').trim(),\n    'due date': String(it.due_date ?? '').trim(),\n    'priority': String(it.priority ?? 'normal').toLowerCase() === 'high' ? 'high' : 'normal',\n    'agreement context': context,\n    'source quote': String(it.source_quote ?? '').trim()\n  }\n}));"
+        "jsCode": "// One n8n item per action item, keyed to match the Google Sheet headers.\nconst v = $input.first().json;\nconst items = Array.isArray(v.action_items) ? v.action_items : [];\n\nreturn items.map((it) => ({\n  json: {\n    'task': String(it.task ?? '').trim(),\n    'owner': String(it.owner ?? '').trim(),\n    'due date': String(it.due_date ?? '').trim(),\n    'priority': String(it.priority ?? 'normal').toLowerCase() === 'high' ? 'high' : 'normal',\n    'source quote': String(it.source_quote ?? '').trim()\n  }\n}));"
       },
       "id": "b1a1e100-0008-4a00-8000-000000000008",
       "name": "Split Action Items",
