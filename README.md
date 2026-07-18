@@ -1,5 +1,8 @@
 # n8n — Meeting Transcript → Tracked Action Items
 
+![Meeting workflow and extracted action items](docs/screenshot.png)
+*The n8n workflow (left) and its output (right): each action item with owner, due date, priority, and source quote - vague items are honestly left with a blank due date.*
+
 An [n8n](https://n8n.io) workflow that turns a raw meeting transcript into a
 clean, tracked list of **agreements** and **action items** (task, owner, due
 date, priority, and the exact source quote), appends each item to a Google
